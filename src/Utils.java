@@ -63,4 +63,28 @@ public class Utils {
             System.out.println("Input cannot be empty. Please try again.");
         }
     }
+    public static boolean readNonEmptyBool(Scanner input, String prompt) {
+        System.out.print(prompt);
+        while (true) 
+        {
+            String value = input.next();
+            if  (value.toLowerCase().equals("true") || (value.toLowerCase().equals("t")))
+                return true;
+            else if  (value.toLowerCase().equals("false") || (value.toLowerCase().equals("f")))
+                return false;
+            else
+                System.out.println(input + " is not a valid response");
+        }
+    }
+    public static void printHealth(String name, int health, int maxHealthPoints) {
+        System.out.print(name + ", Health; " + health + "/" + maxHealthPoints + " (");
+        for (double i = 0; i < 10; i++)
+        {
+            if ((double)health / (double)maxHealthPoints <= i / 10)
+                System.out.print("-");
+            else
+                System.out.print("=");
+        }
+        System.out.print(")");
+    }
 }
